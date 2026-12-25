@@ -1,0 +1,242 @@
+[
+  {
+    "file": "01.jpg",
+    "canto": "Inferno I",
+    "title": "Dante nella selva oscura",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoI.1",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/01-002.jpg",
+    "chapter": "Inferno I"
+  },
+  {
+    "file": "02.jpg",
+    "canto": "Inferno III",
+    "title": "L’ingresso dell’Inferno",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoI.3",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/03-027.jpg",
+    "chapter": "Inferno III"
+  },
+  {
+    "file": "03.jpg",
+    "canto": "Inferno V",
+    "title": "Paolo e Francesca nella bufera",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoI.5",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/05-057.jpg",
+    "chapter": "Inferno V"
+  },
+  {
+    "file": "04.jpg",
+    "canto": "Inferno VIII",
+    "title": "Filippo Argenti tenta di salire sulla barca",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoI.8",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/08-089.jpg",
+    "chapter": "Inferno VIII"
+  },
+  {
+    "file": "05.jpg",
+    "canto": "Inferno X",
+    "title": "Farinata fra le tombe infuocate",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoI.10",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/10-109.jpg",
+    "chapter": "Inferno X"
+  },
+  {
+    "file": "06.jpg",
+    "canto": "Inferno XIII",
+    "title": "Pier delle Vigne e il ramo spezzato",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoI.13",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/13-137.jpg",
+    "chapter": "Inferno XIII"
+  },
+  {
+    "file": "07.jpg",
+    "canto": "Inferno XV",
+    "title": "Dante riconosce Brunetto Latini",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoI.15",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/15-155.jpg",
+    "chapter": "Inferno XV"
+  },
+  {
+    "file": "08.jpg",
+    "canto": "Inferno XXVI",
+    "title": "Le fiamme dei consiglieri fraudolenti",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoI.26",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/26-245.jpg",
+    "chapter": "Inferno XXVI"
+  },
+  {
+    "file": "09.jpg",
+    "canto": "Inferno XXXIII",
+    "title": "Ugolino nella torre",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoI.33",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/33-315.jpg",
+    "chapter": "Inferno XXXIII"
+  },
+  {
+    "file": "10.jpg",
+    "canto": "Inferno XXXIV",
+    "title": "Lucifero nel ghiaccio di Cocito",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoI.34",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/34-323.jpg",
+    "chapter": "Inferno XXXIV"
+  },
+  {
+    "file": "11.jpg",
+    "canto": "Purgatorio I",
+    "title": "L’incontro con Catone",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoII.1",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/01-49.jpg",
+    "chapter": "Purgatorio I"
+  },
+  {
+    "file": "12.jpg",
+    "canto": "Purgatorio II",
+    "title": "L’angelo nocchiero si avvicina alla riva",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoII.2",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/02-27.jpg",
+    "chapter": "Purgatorio II"
+  },
+  {
+    "file": "13.jpg",
+    "canto": "Purgatorio III",
+    "title": "Ai piedi della parete rocciosa",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoII.3",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/03-50.jpg",
+    "chapter": "Purgatorio III"
+  },
+  {
+    "file": "14.jpg",
+    "canto": "Purgatorio V",
+    "title": "La preghiera di Pia",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoII.5",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/05-130.jpg",
+    "chapter": "Purgatorio V"
+  },
+  {
+    "file": "15.jpg",
+    "canto": "Purgatorio IX",
+    "title": "L’angelo sulla soglia del Purgatorio",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoII.9",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/09-74.jpg",
+    "chapter": "Purgatorio IX"
+  },
+  {
+    "file": "16.jpg",
+    "canto": "Purgatorio XII",
+    "title": "I superbi sotto il peso dei massi",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoII.12",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/12-1.jpg",
+    "chapter": "Purgatorio XI"
+  },
+  {
+    "file": "17.jpg",
+    "canto": "Purgatorio XVI",
+    "title": "Marco Lombardo nel fumo degli iracondi",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoII.16",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/16-32.jpg",
+    "chapter": "Purgatorio XVI"
+  },
+  {
+    "file": "18.jpg",
+    "canto": "Purgatorio XX",
+    "title": "La cornice degli avari",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoII.20",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/20-17.jpg",
+    "chapter": "Purgatorio XXI"
+  },
+  {
+    "file": "19.jpg",
+    "canto": "Purgatorio XXVII",
+    "title": "La notte prima dell’Eden",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoII.27",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/27-97.jpg",
+    "chapter": "Purgatorio XXVII"
+  },
+  {
+    "file": "20.jpg",
+    "canto": "Purgatorio XXX",
+    "title": "L’apparizione di Beatrice",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoII.30",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/30-32.jpg",
+    "chapter": "Purgatorio XXX"
+  },
+  {
+    "file": "21.jpg",
+    "canto": "Paradiso XXI",
+    "title": "Lo sguardo di Dante su Beatrice",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoIII.21",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/21-1.jpg",
+    "chapter": "Paradiso I"
+  },
+  {
+    "file": "22.jpg",
+    "canto": "Paradiso III",
+    "title": "Le anime del cielo della Luna",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoIII.3",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/03-14.jpg",
+    "chapter": "Paradiso III"
+  },
+  {
+    "file": "23.jpg",
+    "canto": "Paradiso V",
+    "title": "Gli spiriti nel cielo di Mercurio",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoIII.5",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/05-99.jpg",
+    "chapter": "Paradiso VI"
+  },
+  {
+    "file": "24.jpg",
+    "canto": "Paradiso XII",
+    "title": "Le due corone dei sapienti",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoIII.12",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/12-16.jpg",
+    "chapter": "Paradiso XI"
+  },
+  {
+    "file": "25.jpg",
+    "canto": "Paradiso XIV",
+    "title": "La croce luminosa nel cielo di Marte",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoIII.14",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/14-96.jpg",
+    "chapter": "Paradiso XV"
+  },
+  {
+    "file": "26.jpg",
+    "canto": "Paradiso XVI",
+    "title": "Cacciaguida ricorda Firenze",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoIII.16",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/16-143.jpg",
+    "chapter": "Paradiso XVII"
+  },
+  {
+    "file": "27.jpg",
+    "canto": "Paradiso XXI",
+    "title": "La scala d’oro di Saturno",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoIII.21",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/21-28.jpg",
+    "chapter": "Paradiso XXII"
+  },
+  {
+    "file": "28.jpg",
+    "canto": "Paradiso XXVII",
+    "title": "Il canto di gloria dei beati",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoIII.27",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/27-1.jpg",
+    "chapter": "Paradiso XXVII"
+  },
+  {
+    "file": "29.jpg",
+    "canto": "Paradiso XXXI",
+    "title": "La candida rosa",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoIII.31",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/31-1.jpg",
+    "chapter": "Paradiso XXXI"
+  },
+  {
+    "file": "30.jpg",
+    "canto": "Paradiso XXXI",
+    "title": "Lo sguardo verso Beatrice nella rosa",
+    "source": "https://www.gutenberg.org/files/8800/8800-h/8800-h.htm#cantoIII.31",
+    "original": "https://www.gutenberg.org/files/8800/8800-h/images/31-64.jpg",
+    "chapter": "Paradiso XXXIII"
+  }
+]

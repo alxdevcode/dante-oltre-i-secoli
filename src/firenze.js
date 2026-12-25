@@ -1,0 +1,10 @@
+import {exhibits} from './content'
+export const city={id:'plastico',title:'Firenze · Il plastico urbano',work:'Dante e i tre regni: Firenze nel dipinto del 1465',artist:'Domenico di Michelino',date:'1465 · confronto storico',img:exhibits[1].img,source:exhibits[1].source}
+export const cityPages=[
+ ['La città di Dante','Firenze, nel XIII secolo, cresce attorno all’Arno fra mercanti, artigiani, torri e chiese. Dante nasce qui nel 1265 e partecipa alla vita politica cittadina. Il plastico esposto consente di osservare la struttura del centro storico dall’alto, non di ricostruire esattamente la Firenze del 1300.'],
+ ['Leggere la città','Osserva il rapporto tra il fiume, i ponti e la rete delle strade. Le grandi emergenze monumentali aiutano a orientarsi. La città che vediamo oggi è il risultato di interventi e trasformazioni avvenuti anche molto dopo la morte di Dante. La fotografia del dipinto di Michelino presenta invece una visione quattrocentesca.'],
+ ['Il ritorno impossibile','Dante fu priore nel 1300. Condannato all’esilio nel 1302, non tornò a Firenze. La città natale rimase al centro della sua poesia, talvolta attraverso critiche durissime e talvolta attraverso la nostalgia per la patria perduta.'],
+ ['Due modi di rappresentare Firenze','Il modello tridimensionale riproduce un plastico in ottone del centro storico. L’opera di Domenico di Michelino, sulla pagina a fianco, celebra il poeta nel 1465. Entrambi offrono un punto di vista sulla città, ma non costituiscono una mappa documentaria dell’epoca di Dante.'],
+ ['Il modello esposto','Centro storico di Firenze – Brass City Model, Blayne Jackson, Sketchfab, CC BY 4.0. Tavolo ellittico, lelionuccio, Sketchfab, CC BY 4.0. Le dimensioni sono state adattate all’esposizione, con la texture del plastico alleggerita per il web.'],
+ ['Una città nella memoria','«Tu proverai sì come sa di sale\nlo pane altrui, e come è duro calle\nlo scendere e ’l salir per l’altrui scale.»\n\nParadiso XVII, 58–60. Il ricordo di Firenze accompagna Dante attraverso la distanza e diventa riflessione sull’esilio e sull’appartenenza.']
+]

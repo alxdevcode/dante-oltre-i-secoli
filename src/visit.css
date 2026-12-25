@@ -1,0 +1,28 @@
+:root{--display:'Cormorant Garamond Variable',Georgia,serif;--reading:'EB Garamond Variable',Georgia,serif;font-family:'Manrope Variable',sans-serif}
+.hero h1,.hero em,.dialog h2,.dialog h3,.location h2,.brand strong,.works strong{font-family:var(--display);font-weight:550}
+.hero h1{letter-spacing:.005em;font-size:clamp(72px,9vw,162px)}
+.hero p,.feature p,.dialog blockquote,.ending p{font-family:var(--reading);font-size:21px;line-height:1.52}
+.location{padding:10px 18px;border-left:2px solid #bca272;pointer-events:none}.location h2{font-size:27px}.location .progress{margin:8px 0 0}
+.dialog.reading,.dialog.plan-dialog{width:min(1060px,96vw);padding:0;overflow:hidden;max-height:93dvh}
+.reading .close,.plan-dialog .close{top:6px;right:7px}
+.journey{display:flex;flex-direction:column;max-height:92dvh}.jtop,.jnav{display:flex;gap:15px;align-items:center;padding:17px 64px 17px 22px;justify-content:space-between}
+.jtop progress{height:5px;width:33%;accent-color:#caa260}
+.scrollpage{overflow:auto;overscroll-behavior:contain}
+.spread{display:grid;grid-template-columns:1fr 1fr;color:#39291c;background:#f6edd6;animation:leaf .32s ease-out}
+.spread section{padding:clamp(25px,3vw,48px);background:linear-gradient(90deg,transparent 90%,#84643a24)}
+.spread section+section{background:linear-gradient(90deg,#84643a26,transparent 9%);border-left:1px solid #af946b}
+.spread small{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#774826;font-weight:700}
+.spread h2,.spread h3{color:#68251e;line-height:1.02}.spread h3{font-size:29px;margin:20px 0}
+.spread p,.spread blockquote{font:400 21px/1.48 var(--reading);margin:18px 0}
+.spread blockquote{font-style:italic;color:#8a422c;padding:0 12px}
+.spread summary{cursor:pointer;color:#752b23;font-weight:650}
+.pieces{display:grid;gap:7px}.pieces>*{text-align:left;padding:11px 14px;border:1px solid #957a59;background:#fffcf565}.pieces button:hover,.pieces div{background:#e8d6b3}.pieces button:disabled{opacity:1}.pieces .right{background:#c9d8b8}.pieces .miss{background:#edb9a3}.spread .actions button{border-color:#ac8c68}.verdict{border-top:1px solid #c9a771;padding:15px 0;margin-top:18px;font:19px/1.45 var(--reading)}.spread .hint{font:14px/1.5 'Manrope Variable'}
+.jnav{padding:13px 20px;gap:8px}.jnav select{background:#261e19;color:#f6e8cd;border:1px solid #8a6e47;min-width:0;padding:12px;font:inherit;flex:1}.jnav button{font-size:14px;padding:12px;min-width:0}
+.ending{padding:48px;max-height:90dvh;overflow:auto}
+.plan{display:grid;grid-template-columns:42% 1fr;max-height:92dvh;overflow:auto}.blueprint{background:radial-gradient(#393028,#151310);display:grid;place-items:center}.blueprint svg{height:min(78dvh,680px);width:100%;display:block}.plan section{padding:44px 30px}.plan p{font-size:14px;color:#d6c6ad}.stops{display:grid;grid-template-columns:1fr 1fr;gap:5px}.stops button{text-align:left;padding:12px;font-size:14px}.stops .chosen{background:#702c25;border-color:#c39b6c}
+@media(max-width:720px){
+header{gap:0;padding:12px 9px}.brand strong{font-size:15px;letter-spacing:1px}nav button{padding:9px 5px;font-size:12px}.hero h1{font-size:17vw}.hero p{font-size:19px}
+.location{width:auto;top:61px;padding:6px 11px}.location h2{font-size:21px;margin:0}.location p{font-size:11px}
+.dialog.reading,.dialog.plan-dialog{width:100%}.spread{display:block}.spread section,.spread section+section{padding:22px;background:none;border:0}.spread section+section{padding-top:0}.spread p,.spread blockquote{font-size:20px}.spread h2{font-size:36px}.jnav{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}.jnav button,.jnav select{font-size:13px;padding:10px 4px}.jnav select{grid-row:1;grid-column:1}.jtop{padding-left:12px;gap:5px}.jtop .eyebrow{letter-spacing:1px}.plan{display:block}.blueprint svg{height:46dvh}.plan section{padding:15px}.plan h2{font-size:28px;margin-top:2px}.stops button{font-size:12px;padding:8px}.plan .actions{margin-top:12px}.plan .actions button{min-width:0}.plan section .eyebrow{display:none}.feature p{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.spread{animation:none}}

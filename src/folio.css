@@ -1,0 +1,63 @@
+.sonata{position:absolute;z-index:4;right:4%;bottom:52px;background:#14110eda;border-radius:26px;padding:10px 15px;display:flex;gap:10px;align-items:center;font-size:14px;color:#f1d8ac}
+.sonata[aria-pressed=true]{border-color:#d4a554}
+.dialog.reading{width:min(1150px,96vw);max-height:96dvh;border:1px solid #9c8053;border-radius:6px;overflow:hidden;padding:0}
+.folio{position:relative;display:grid;grid-template-rows:58px minmax(0,1fr) 62px;height:min(90dvh,810px);font:500 16px 'DM Sans Variable',sans-serif;color:#f1dfbf}
+.bar,.binding{display:flex;align-items:center;justify-content:space-between;background:#211c17;padding:0 18px;gap:12px}
+.bar{padding-right:60px;font-size:18px;border-bottom:1px solid #987a4b}
+.folio button,.folio input{font:500 15px 'DM Sans Variable',sans-serif}
+.bar button,.binding button{padding:9px 14px;border-radius:4px}
+.bar select{background:#211c17;border:none;color:#f3ddba;font:inherit;width:100%;min-width:0;cursor:pointer;text-overflow:ellipsis}
+.binding{border-top:1px solid #987a4b;font-size:14px}
+.binding button:last-child,.challenge .next{background:#7c2d23;color:white}
+.spread{display:grid;grid-template-columns:42% 58%;min-height:0;grid-template-rows:100%;background:#f7efdf;color:#33251e;perspective:1500px}
+.folio .plate{display:block;position:relative;padding:0;background:#14110f;border:0;min-height:0;overflow:hidden;cursor:zoom-in}
+.plate img,.lightbox img{width:100%;height:100%;object-fit:contain;display:block}
+.plate span,.lightbox span{position:absolute;bottom:0;left:0;right:0;text-align:center;padding:11px 6px;background:#15110dd9;color:#f9eacf;font-size:14px}
+.folio .lightbox{position:absolute;inset:0;background:#120f0dfc;z-index:3;cursor:zoom-out;padding:0 0 40px}
+.vellum,.challenge{padding:clamp(20px,4vw,62px);background:linear-gradient(90deg,#78522130,transparent 6%),radial-gradient(ellipse at 60% 48%,#fffcf2,#efe3cc);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:17px}
+.rubric{color:#88452d;text-transform:uppercase;letter-spacing:.13em;font-size:13px;font-weight:650}
+.paperBox{position:relative;min-height:0}
+.copy{position:absolute;inset:0;overflow:hidden;overflow-wrap:anywhere}
+.measure{visibility:hidden;pointer-events:none}
+.leaf{animation:unfold .42s ease-out;transform-origin:0 50%}
+@keyframes unfold{from{transform:rotateY(-48deg);opacity:.2;filter:brightness(.76)}to{transform:rotateY(0)}}
+.dialog .copy h2,.dialog .challenge h2{color:#722f23;font:600 clamp(30px,3.2vw,47px)/1.06 var(--display);margin:0 0 18px}
+.dialog .copy p,.dialog .challenge p{font:400 clamp(18px,1.52vw,23px)/1.52 'Source Serif 4 Variable',serif;color:#33251e;white-space:pre-line;margin:0}
+.imprint{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #95663755;padding-top:10px}
+.imprint a,.imprint button{font-size:14px;padding:3px 0;color:#7a4125;border:0}
+.challenge{display:flex;justify-content:center;flex-direction:column;gap:14px;overflow:auto;justify-content:safe center;padding:clamp(20px,3.5vw,55px)}
+.dialog .challenge h2{margin-bottom:0}
+.dialog .challenge p{font-size:clamp(17px,1.4vw,21px);line-height:1.35;margin:5px 0}
+.challenge button,.challenge input{display:block;padding:13px;width:100%;border:1px solid #af9367;border-radius:5px;text-align:left;background:#ffffff4a;color:#482f1d}
+.challenge button b{display:inline-block;width:25px;color:#833722}
+.challenge .choices{display:grid;gap:8px}
+.challenge button.chosen,.challenge button:hover{background:#e8d2aa;color:#412517}
+.challenge .next{margin-top:12px;text-align:center}
+.binding progress{accent-color:#e3bc76;width:42%}
+.quest .plate{cursor:auto}
+@media(max-width:740px){
+ .sonata span{display:none}.sonata{padding:10px;bottom:45px}
+ .overlay:has(.reading){padding:5px}
+ .folio{height:94dvh;grid-template-rows:54px minmax(0,1fr) 54px}
+ .spread{display:block;position:relative}
+ .folio .plate{display:none}
+ .vellum,.challenge{height:100%;padding:24px;gap:12px}
+ .bar,.binding{font-size:14px;gap:6px;padding:0 10px}.bar{padding-right:52px}
+ .binding button,.bar button{font-size:14px;padding:9px}
+ .spread:has(.portrait){display:grid;grid-template-columns:100%;grid-template-rows:27% 73%}
+ .folio .portrait{display:block}.portrait span{display:none}
+ .challenge button{padding:9px}.dialog .challenge h2{font-size:27px}
+ .challenge{padding:16px;gap:7px}.rubric{font-size:12px}
+}
+@media(max-height:540px){
+ .folio{height:94dvh;grid-template-rows:44px minmax(0,1fr) 44px}
+ .vellum,.challenge{padding:9px 15px;gap:5px}
+ .dialog .copy h2,.dialog .challenge h2{font-size:22px;margin-bottom:6px}
+ .dialog .copy p,.dialog .challenge p{font-size:16px;line-height:1.26}
+ .imprint{padding-top:2px}.challenge button{padding:6px}
+ .reading .close{top:2px}
+}
+@media(prefers-reduced-motion:reduce){.leaf{animation:none}}
+@media(max-width:740px){.hero .actions{padding-right:34px}}
+@media(max-width:740px) and (max-height:700px){.vellum{padding:16px;gap:8px}.challenge{padding:11px;gap:5px}.dialog .challenge p{font-size:16px}.challenge .choices{gap:5px}}
+@media(max-width:740px) and (max-height:500px){.spread:has(.portrait){grid-template-rows:23% 77%}}
