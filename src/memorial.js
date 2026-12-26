@@ -1,15 +1,10 @@
 import * as T from 'three'
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {gltfFile,textureFile} from './assets'
 
-const cells=new Set(),step=.15
-export function scanBlocked(x,z){
- if(z<17)return false
- for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)if(cells.has(Math.round(x/step+a)+','+Math.round(z/step+b)))return true
- return false
-}
-export function addMemorial(scene,targets,stone,gold,fail,isAlive){
- cells.clear()
- const loader=new T.TextureLoader(),frame=new T.Group()
+import {tombPlacement} from './tombNavigation'
+export {scanBlocked} from './tombNavigation'
+export function addMemorial(scene,targets,stone,gold,assets,isAlive){
+ const {queue}=assets,frame=new T.Group()
  frame.position.set(-5.72,2.46,15.9);frame.rotation.y=Math.PI/2;scene.add(frame)
  function make(geo,mat,x,y,z,parent=scene){const m=new T.Mesh(geo,mat);m.position.set(x,y,z);parent.add(m);return m}
  function target(m){m.userData.action='ravenna';targets.push(m);return m}
@@ -22,27 +17,24 @@ export function addMemorial(scene,targets,stone,gold,fail,isAlive){
  make(new T.BoxGeometry(2.32,2.84,.12),gold,0,0,0,frame)
  make(new T.BoxGeometry(2.18,2.7,.13),stone,0,0,.025,frame)
  target(make(new T.PlaneGeometry(2.50,.42),new T.MeshBasicMaterial({map,toneMapped:false}),0,-1.65,.10,frame))
- loader.load('/art/tomba.jpg',m=>{if(!isAlive())return;m.colorSpace=T.SRGBColorSpace;target(make(new T.PlaneGeometry(2.02,2.6),new T.MeshBasicMaterial({map:m,toneMapped:false}),0,0,.105,frame))},undefined,()=>fail('Foto del sepolcro'))
+ queue.add('foto-tomba','Foto del sepolcro','Ravenna',async ctx=>{const m=await textureFile('/art/tomba.jpg',ctx);if(!isAlive())return;m.colorSpace=T.SRGBColorSpace;target(make(new T.PlaneGeometry(2.02,2.6),new T.MeshBasicMaterial({map:m,toneMapped:false}),0,0,.105,frame))},{priority:10})
  for(const [x,z] of [[0,15.2],[-3.8,21.8],[3.8,22],[0,24.6]]){
   const light=new T.PointLight('#ffe3b7',19,10,2);light.position.set(x,4.8,z);scene.add(light)
  }
- const names=['material0','material1','material2','material3']
- Promise.all([new GLTFLoader().loadAsync('/models/ravenna/sarcofago.glb'),...names.map(n=>loader.loadAsync('/models/ravenna/'+n+'.jpg'))]).then(([g,...maps])=>{
+ queue.add('ravenna','Tempietto di Dante','Ravenna',async ctx=>{
+  const g=await gltfFile('/models/ravenna/DANTE-Tomb-Lab-v0.2.glb',ctx)
   if(!isAlive())return
-  maps.forEach(m=>{m.flipY=false;m.colorSpace=T.SRGBColorSpace;m.anisotropy=4;m.needsUpdate=true})
-  const model=new T.Group();model.add(g.scene)
-  model.quaternion.setFromRotationMatrix(new T.Matrix4().set(-.997916688,-.054919367,-.033854787,0,-.062986020,.942933491,.326969712,0,.013965843,.328420910,-.944428219,0,0,0,0,1))
-  const bounds=new T.Box3().setFromObject(model,true),size=bounds.getSize(new T.Vector3())
-  model.scale.setScalar(6.6/size.x);bounds.setFromObject(model,true)
-  const c=bounds.getCenter(new T.Vector3())
-  model.position.set(-c.x,.025-bounds.min.y,21.55-c.z);scene.add(model);model.updateMatrixWorld(true)
-  const v=new T.Vector3()
-  model.traverse(o=>{if(o.isMesh){
-   const map=maps[names.indexOf(o.material.name)];if(!map)throw Error('Materiale mancante')
-   o.material.dispose();o.material=new T.MeshBasicMaterial({map,side:T.DoubleSide,toneMapped:false})
-   const a=o.geometry.attributes.position
-   for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);if(v.y>.48&&v.y<1.78)cells.add(Math.round(v.x/step)+','+Math.round(v.z/step))}
-   target(o)
-  }})
- }).catch(e=>{console.error(e);if(isAlive())fail('Reperto di Ravenna')})
+  const model=new T.Group()
+  model.name='Tempietto di Dante — Tomb Lab v0.2'
+  model.add(g.scene)
+  model.position.set(tombPlacement.x,tombPlacement.y,tombPlacement.z)
+  model.rotation.y=tombPlacement.rotation
+  model.scale.setScalar(tombPlacement.scale)
+  // Keep the attached GLB's materials, textures and meshes exactly as supplied.
+  // Limit picking to the portal and funerary monument rather than all masonry.
+  for(const name of ['Portale_e_iscrizione','Arca_sepolcrale_e_bassorilievo']){
+   model.getObjectByName(name)?.traverse(o=>{if(o.isMesh)target(o)})
+  }
+  scene.add(model)
+ },{priority:6})
 }

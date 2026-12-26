@@ -6,6 +6,7 @@ import {city,cityPages} from './firenze'
 const collection=[...exhibits,tomb,city]
 import plates from './dore.json'
 import {sound} from './sound'
+import {recordVisit} from './visitor'
 export const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('dante1-'+k))??d}catch{return d}}
 export const save=(k,v)=>{try{localStorage.setItem('dante1-'+k,JSON.stringify(v))}catch{}}
 const notes=[
@@ -92,7 +93,8 @@ export function Reader({item,open}){
   }
   window.addEventListener('keydown',key,true);return()=>window.removeEventListener('keydown',key,true)
  })
- const last=p===pages.length-1
+ const last=pages.length>0&&p===pages.length-1
+ useEffect(()=>{if(!art&&last)recordVisit('chapter',i)},[art,last,i])
  return <div className="folio">
  <div className="bar"><select aria-label={art?'Opera':'Capitolo'} value={i} onChange={e=>select(+e.target.value)}>{list.map((c,j)=><option key={j} value={j}>{art?c.title:c.ref+' · '+c.title}</option>)}</select>
  {'speechSynthesis' in window&&<button onClick={speak}>{speaking?'Ferma':'Ascolta'}</button>}</div>

@@ -13,7 +13,7 @@ export function Plan({api,visited,open}){
  <rect x="-1.55" y="-15.7" width="3.1" height="19.7" fill="#963e36" opacity=".58"/>
  {[-5,-12].map(j=><rect key={j} x="-1.15" y={j-.33} width="2.3" height=".66" rx=".1" fill="#372820" stroke="#996e47" strokeWidth=".11"/>)}
  {[-1,1].flatMap(s=>[25.2,18.3,12.8,11.2,5.1,2,-5,-12,-17].map(j=><circle key={s+':'+j} cx={s*5.45} cy={j} r=".36" fill="#937c59" stroke="#554433" strokeWidth=".08"/>))}
- <rect x="-3.3" y="18.9" width="6.6" height="5.3" rx=".07" fill="#777069" fillOpacity=".45" stroke="#594d3d" strokeWidth=".08"/><ellipse cx="0" cy="-8.5" rx="1.54" ry="1.34" fill="#665344" stroke="#997d51" strokeWidth=".1"/>
+ <path d="M-.46 19.72H-2.08V23.88H2.08V19.72H.46 M-1 19.72V19.1H1V19.72" fill="none" stroke="#594d3d" strokeWidth=".16"/><ellipse cx="0" cy="-8.5" rx="1.54" ry="1.34" fill="#665344" stroke="#997d51" strokeWidth=".1"/>
  <path d="M-1 -16.14h2v1.68h-2Z M-.97 5.78H.97V7.02H-.97Z" fill="#60422e"/>
  <g fontSize=".91" fontFamily="Georgia" textAnchor="middle" fill="#45281e"><text y="8.8">ATRIO</text><text y="-6.9">GALLERIA</text><text y="15.3">RAVENNA</text></g>
  {stations.map(([a,b],i)=>!api.current&&i>=8&&i<=10?null:<g key={i} onClick={()=>pick(i)} style={{cursor:'pointer'}} transform={'translate('+a+' '+b+')'}><circle r="1.25" fill="transparent"/><circle r=".94" fill={i===sel?'#9a2c28':visited.includes(i===11?'ravenna':i===12?'plastico':exhibits[i]?.id)?'#466352':'#302a25'} stroke="#fff1d2" strokeWidth=".11"/><text textAnchor="middle" y=".34" fill="white" fontSize="1">{i+1}</text></g>)}

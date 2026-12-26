@@ -1,0 +1,74 @@
+.asset-progress{margin:18px auto 0;text-align:left;width:min(380px,100%);color:#e6d3b1;font-size:13px;font-weight:450}
+.asset-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.asset-title b{font-variant-numeric:tabular-nums;color:#e3c88e;font-size:13px}
+.asset-progress progress{width:100%;height:4px;display:block;margin:8px 0 5px;appearance:none;border:0;background:#c9ab7225;accent-color:#c9ab72}
+.asset-progress progress::-webkit-progress-bar{background:#c9ab7225}
+.asset-progress progress::-webkit-progress-value{background:#c9ab72;transition:width .2s}
+.asset-progress progress::-moz-progress-bar{background:#c9ab72}
+.asset-progress small{font-size:11px;display:block;line-height:1.55;color:#c5b39a}
+.asset-current{margin-top:5px}
+.asset-progress.compact{width:min(310px,55vw);margin:0;background:#14110de8;padding:8px 11px;border:1px solid #bca27644;border-radius:4px}
+.asset-progress.compact .asset-title{font-size:11px}.asset-progress.compact small{font-size:10px}
+.asset-failed{display:flex;align-items:center;gap:8px;margin-top:8px}
+.asset-failed small{color:#e3a79a}
+.asset-failed button{white-space:nowrap;padding:6px 9px;font-size:12px}
+.footer-actions{display:flex;align-items:center;gap:15px;margin-left:auto}
+.footer-actions button{white-space:nowrap}
+.quality-options{display:grid;gap:8px;margin:25px 0}
+.quality-options button{position:relative;text-align:left;display:flex;flex-direction:column;gap:6px;padding:13px 15px}
+.quality-options button strong{font:500 24px var(--display)}
+.quality-options small{font-size:12px;color:#c9b99c}
+.quality-options .selected{background:#c9ab721a;border-color:#c9ab72}
+.quality-current{position:absolute;top:15px;right:15px;color:#dbbf82;font-size:12px}
+.dialog .asset-progress{width:100%;margin:12px 0}
+@media(max-width:720px){.asset-progress.compact{width:min(235px,58vw)}.footer-actions{gap:9px}.asset-progress{margin-top:10px}.asset-current{display:none}.asset-failed{flex-wrap:wrap}footer{align-items:flex-end}}
+
+/* V1.4.1 – compact museum status, independent of the current room. */
+.loading-overlay{position:absolute;z-index:4;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(360px,calc(100% - 32px));opacity:1;transition:opacity .35s ease;pointer-events:none}
+.loading-overlay.is-fading{opacity:0}
+.loading-overlay .asset-progress.compact{width:100%;margin:0;padding:12px 15px;background:#14110ded;border:1px solid #bca27655;border-radius:4px;box-shadow:0 6px 26px #0006}
+.loading-overlay .asset-title{font-size:12px;letter-spacing:.015em}
+.loading-overlay .asset-progress.compact small{font-size:11px}
+.loading-overlay.has-errors{pointer-events:auto}
+.loading-overlay .asset-failed{flex-wrap:nowrap}
+.loading-overlay .asset-failed small{min-width:0;overflow-wrap:anywhere;max-height:68px;overflow:auto}
+.museum:has(.loading-overlay){--loading-space:84px}
+.museum:has(.loading-overlay.has-errors){--loading-space:154px}
+.museum:has(.loading-overlay) .seated{bottom:calc(48px + var(--loading-space) + env(safe-area-inset-bottom,0px))}
+.museum:has(.loading-overlay):has(.seated) .focus{bottom:calc(105px + var(--loading-space) + env(safe-area-inset-bottom,0px))}
+.museum:has(.loading-overlay.has-errors):not(:has(.landing)):not(:has(.seated)) .focus{bottom:calc(178px + env(safe-area-inset-bottom,0px))}
+nav .nav-links,nav .nav-tools{display:flex;align-items:center}
+nav .nav-links{gap:inherit}
+nav .nav-tools{gap:4px;padding-left:14px;border-left:1px solid #bca27644}
+nav .nav-tool{display:grid;place-items:center;width:39px;height:39px;padding:8px;min-width:0;border:1px solid transparent;border-radius:3px;color:#d9c39d;line-height:1;text-shadow:none}
+nav .nav-tool svg{width:21px;height:21px;display:block}
+nav .nav-tool:hover,nav .nav-tool:focus-visible{background:#bca27616;border-color:#bca27666;color:#fff0d4}
+nav .audio-tool[aria-pressed=true]{color:#e9c779;border-color:#c9ab7255;background:#c9ab7212}
+@media(max-width:720px){
+ nav .nav-tools{padding-left:6px;gap:0}
+ nav .nav-tool{width:36px;height:40px;padding:7px}
+ nav .nav-tool svg{width:20px;height:20px}
+ nav .nav-tool.icon-btn{display:none}
+}
+@media(max-width:430px){
+ header{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:8px 12px 9px;background:linear-gradient(#0b0908ee,#0b090855,transparent)}
+ header nav{display:contents}
+ header .brand{grid-column:1;grid-row:1;justify-self:start}
+ nav .nav-tools{grid-column:2;grid-row:1;border:0;padding:0;gap:4px}
+ nav .nav-tool{width:44px;height:40px}
+ nav .nav-links{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:4px}
+ nav .nav-links button{padding:9px 5px}
+ .location{top:105px}
+ .museum:has(.landing) .hero{padding-top:110px}
+}
+@media(max-width:720px) and (max-aspect-ratio:1/1){
+ .museum:has(.loading-overlay) .hero{margin-bottom:calc(var(--loading-space) + 26px)}
+}
+@media(pointer:coarse),(max-width:720px){
+ .museum:has(.loading-overlay) .touch{bottom:calc(64px + var(--loading-space) + env(safe-area-inset-bottom,0px))}
+ .museum:has(.loading-overlay):has(.touch) .focus{bottom:calc(185px + var(--loading-space) + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:720px){
+ .museum:has(.loading-overlay) footer{bottom:calc(var(--loading-space) + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){.loading-overlay{transition:none}}

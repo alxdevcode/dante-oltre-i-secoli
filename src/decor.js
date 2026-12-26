@@ -1,10 +1,10 @@
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-export function decorate(scene,gold,stone,box,cyl,fail){
- const load=new T.TextureLoader(),model=new GLTFLoader()
+import {gltfFile} from './assets'
+export function decorate(scene,gold,stone,box,cyl,assets){
+ const {queue,texture}=assets
  function image(src){
-  const t=load.load(src);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
+  const t=texture(src,src.includes('damasco')?'Comune':'Galleria',src.includes('damasco')?'Damasco':'Incisione della volta');t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
  }
  function paint(w,h,draw){
   const el=document.createElement('canvas');el.width=w;el.height=h;draw(el.getContext('2d'))
@@ -82,13 +82,13 @@ export function decorate(scene,gold,stone,box,cyl,fail){
   bevel(.55,.072,.55,x,.854,z,.016,capStone)
   const light=new T.PointLight("#ffc278",2.4,2.4,2);light.position.set(x,1.65,z);scene.add(light)
  }
- model.load('/models/brass/brass.gltf',g=>{
+ queue.add('candelabri','Candelabri','Atrio',async ctx=>{const g=await gltfFile('/models/brass/brass.gltf',ctx);if(ctx.signal.aborted)return;
   g.scene.traverse(o=>{if(o.isMesh){
     if(o.material.name.endsWith('flame')){flame=o.material;flame.emissive.set('#ff9d42')}
     else o.material.metalness=.34
   }})
   for(const [x,z] of sites){const a=g.scene.clone();a.scale.setScalar(2.18);a.position.set(x,.89,z);a.rotation.y=z>0?Math.PI:0;scene.add(a)}
- },undefined,()=>fail('Candelabri'))
+ },{priority:3})
  const a=new Float32Array(1500)
  for(let i=0;i<a.length;i+=3){a[i]=Math.random()*10-5;a[i+1]=Math.random()*4+.45;a[i+2]=Math.random()*29-18}
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(a,3))

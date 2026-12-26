@@ -1,23 +1,26 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {gltfFile,textureFile,binaryFile} from './assets'
 
 const z=-8.5
-export function addFlorence(scene,targets,glazing,gold,fail,isAlive){
- const load=new GLTFLoader()
+export function addFlorence(scene,targets,glazing,gold,assets,isAlive){
+ const load=new GLTFLoader(),{queue}=assets
+ let surface=null
  function mesh(geo,mat,x,y,d){const m=new T.Mesh(geo,mat);m.position.set(x,y,d);scene.add(m);return m}
  const light=new T.SpotLight('#ffe2bb',24,10,.5,.5,1.6);light.position.set(0,4.6,z+1.6);light.target.position.set(0,.8,z);scene.add(light,light.target)
- const tableReady=load.loadAsync('/models/firenze/tavolo.glb').then(({scene:table})=>{
+ queue.add('tavolo','Tavolo ellittico','Galleria',async ctx=>{const {scene:table}=await gltfFile('/models/firenze/tavolo.glb',ctx);
   if(!isAlive())return null
   table.scale.set(1.28,1.30,2.13)
   const bb=new T.Box3().setFromObject(table,true),c=bb.getCenter(new T.Vector3())
   table.position.set(-c.x,-bb.min.y,z-c.z)
-  scene.add(table);table.updateMatrixWorld(true)
-  let surface=0
+  table.updateMatrixWorld(true)
+  let top=0
   table.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;if(o.material.name==='Glass'){
-   surface=Math.max(surface,new T.Box3().setFromObject(o,true).max.y)
+   top=Math.max(top,new T.Box3().setFromObject(o,true).max.y)
    o.material=new T.MeshStandardMaterial({color:'#403a34',roughness:.21,metalness:.35})
   }}})
-  if(!surface)throw Error('Piano del tavolo non trovato')
+  if(!top)throw Error('Piano del tavolo non trovato')
+  surface=top;scene.add(table)
   // Cylindrical glass cover, directly on the original tabletop. No display platform.
   const radius=1.105,height=.55
   mesh(new T.CylinderGeometry(radius,radius,height,96,1,true),glazing,0,surface+height/2,z)
@@ -27,10 +30,13 @@ export function addFlorence(scene,targets,glazing,gold,fail,isAlive){
    edge.renderOrder=2;scene.add(edge)
   }
   const hit=mesh(new T.CylinderGeometry(radius,radius,height,48),new T.MeshBasicMaterial({visible:false}),0,surface+height/2,z);hit.userData.action='plastico';targets.push(hit)
-  return surface
- }).catch(e=>{console.error(e);if(isAlive())fail('Tavolo ellittico');return null})
- const parts=[0,1,2].map(i=>fetch('/models/firenze/citta-'+i+'.bin').then(r=>{if(!r.ok)throw Error('Parte del plastico non disponibile');return r.arrayBuffer()}))
- Promise.all([Promise.all(parts).then(b=>new Blob(b).arrayBuffer()).then(b=>load.parseAsync(b,'')),new T.TextureLoader().loadAsync('/models/firenze/citta.jpg'),tableReady]).then(([g,map,surface])=>{
+ },{priority:12})
+ queue.add('plastico','Plastico di Firenze','Galleria',async ctx=>{
+  // Transfer components one at a time; assemble only after all have arrived.
+  const parts=[]
+  for(const i of [0,1,2])parts.push(await binaryFile('/models/firenze/citta-'+i+'.bin',ctx))
+  const g=await load.parseAsync(await new Blob(parts).arrayBuffer(),'')
+  const map=await textureFile('/models/firenze/citta.jpg',ctx)
   if(!isAlive()||surface===null)return
   map.flipY=false;map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;map.needsUpdate=true
   const city=g.scene,bb=new T.Box3().setFromObject(city,true),s=bb.getSize(new T.Vector3()),center=bb.getCenter(new T.Vector3()),v=new T.Vector3()
@@ -43,5 +49,5 @@ export function addFlorence(scene,targets,glazing,gold,fail,isAlive){
   city.scale.setScalar(Math.min(1.04/radius,.49/s.y));bb.setFromObject(city,true)
   const c=bb.getCenter(new T.Vector3());city.position.set(-c.x,surface-bb.min.y+.001,z-c.z)
   scene.add(city)
- }).catch(e=>{console.error(e);if(isAlive())fail('Plastico di Firenze')})
+ },{priority:9,deps:['tavolo']})
 }
