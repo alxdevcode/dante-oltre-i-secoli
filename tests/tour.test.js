@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {tourStops,captionAt,stepTime} from '../src/tourData.js'
 import {emptyJournal,normalizeJournal,journalUpdate,recordVisit,readJournal} from '../src/visitor.js'
-import {createNarration,createNarrationPool,audioClock,audioSettings,saveAudioSettings} from '../src/narration.js'
+import {createNarration,createNarrationPool,audioClock,audioSettings,saveAudioSettings,seekNarration} from '../src/narration.js'
 import {existsSync} from 'node:fs'
 test('tour contains all eleven narration files',()=>{
  assert.equal(tourStops.length,11)
@@ -83,4 +83,36 @@ test('Beatrice subtitle timings adapt to the provided recording duration',()=>{
  assert.equal(captionAt(b,9.40,b.duration*2),b.captions[1].text)
  assert.equal(b.duration,30.746)
  assert.equal(b.captions.map(c=>c.text).join(' '),'Beatrice rappresenta una delle figure più luminose della poesia di Dante. Celebrata nella Vita nuova, diventa nella Commedia il simbolo dell’amore che conduce alla conoscenza. È lei a chiedere a Virgilio di soccorrere il poeta smarrito, e sarà lei a guidarlo attraverso i cieli del Paradiso. In questo dipinto, Marie Spartali Stillman la ritrae accanto a un libro, assorta nei suoi pensieri. Con Beatrice, l’amore non è soltanto sentimento: diventa il cammino attraverso cui l’animo umano si eleva.')
+})
+
+test('seeking backward, forward and to zero updates the media clock and captions',()=>{
+ const stop=tourStops[0],audio={currentTime:20,readyState:4}
+ let target=seekNarration(audio,stop.captions[1].at,stop.duration)
+ assert.equal(target.pending,false)
+ assert.equal(audioClock(audio,20,0,stop.duration),stop.captions[1].at)
+ assert.equal(captionAt(stop,target.time),stop.captions[1].text)
+ target=seekNarration(audio,35,stop.duration)
+ assert.equal(audio.currentTime,35)
+ target=seekNarration(audio,0,stop.duration)
+ assert.equal(target.time,0)
+ assert.equal(audio.currentTime,0)
+ assert.equal(captionAt(stop,target.time),stop.captions[0].text)
+})
+test('seek is bounded and works for paused audio or text-only playback',()=>{
+ const audio={currentTime:10,paused:true,readyState:4}
+ assert.deepEqual(seekNarration(audio,-10,40),{time:0,pending:false})
+ assert.equal(audio.paused,true)
+ assert.deepEqual(seekNarration(audio,100,40),{time:40,pending:false})
+ assert.deepEqual(seekNarration(null,13,40),{time:13,pending:false})
+ assert.equal(audioClock(null,13,.5,40),13.5)
+ assert.deepEqual(seekNarration(audio,NaN,40),{time:0,pending:false})
+})
+test('seek before metadata can be reapplied when the audio is ready',()=>{
+ const audio={readyState:0,currentTime:0}
+ assert.deepEqual(seekNarration(audio,18,40),{time:18,pending:true})
+ audio.readyState=4
+ assert.deepEqual(seekNarration(audio,18,30),{time:18,pending:false})
+ assert.equal(audio.currentTime,18)
+ const failing={set currentTime(v){throw new Error('not ready')}}
+ assert.deepEqual(seekNarration(failing,0,30),{time:0,pending:true})
 })

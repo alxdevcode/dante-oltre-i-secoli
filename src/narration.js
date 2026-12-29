@@ -39,3 +39,13 @@ export function audioClock(audio,fallback,dt,duration){
  if(audio)return Math.min(duration,Math.max(0,audio.currentTime||0))
  return Math.min(duration,Math.max(0,fallback+Math.max(0,dt)))
 }
+
+// Seek the media and return the same bounded time for captions and camera.
+// Before metadata, remember the requested position and retry when it is ready.
+export function seekNarration(audio,requested,duration){
+ const end=Number.isFinite(duration)?Math.max(0,duration):0
+ const time=Math.max(0,Math.min(end,Number.isFinite(requested)?requested:0))
+ if(!audio)return {time,pending:false}
+ try{audio.currentTime=time;return {time,pending:audio.readyState===0}}
+ catch{return {time,pending:true}}
+}

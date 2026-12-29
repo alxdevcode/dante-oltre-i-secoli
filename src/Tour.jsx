@@ -1,21 +1,33 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {tourStops,captionAt} from './tourData'
-import {createNarrationPool,audioSettings,saveAudioSettings,audioClock} from './narration'
+import {createNarrationPool,audioSettings,saveAudioSettings,audioClock,seekNarration} from './narration'
 import {recordVisit} from './visitor'
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 function TourStage({api,stop,index,pool,settings,setSettings,subtitles,setSubtitles,advance,back,exit,markWork}){
  const [paused,setPaused]=useState(false),[elapsed,setElapsed]=useState(0),[duration,setDuration]=useState(stop.duration)
  const [mode,setMode]=useState(stop.audio?'loading':'text'),[visible,setVisible]=useState(!document.hidden)
  const player=useRef(null),clock=useRef(0),token=useRef(0),finished=useRef(false),mounted=useRef(false),lastTick=useRef(0),wasVisible=useRef(!document.hidden)
+ const pendingSeek=useRef(null),seekVersion=useRef(0)
  const opts=useRef(settings);opts.current=settings
  const next=()=>{if(finished.current)return;finished.current=true;player.current?.pause();advance()}
  const updateSettings=patch=>setSettings(s=>({...s,...patch}))
+ function seekTo(time,limit=duration){
+  const result=seekNarration(player.current?.audio,time,limit)
+  pendingSeek.current=result.pending?result.time:null
+  clock.current=result.time
+  ++seekVersion.current
+  lastTick.current=0
+  setElapsed(result.time)
+  api.current?.tourTime(result.time)
+ }
  function playVoice(){
   const n=player.current;if(!n)return
   const serial=++token.current
   setMode('loading')
   const a=n.audio;a.volume=opts.current.volume;a.muted=opts.current.muted
-  if(clock.current>0&&Math.abs(a.currentTime-clock.current)>.25){try{a.currentTime=clock.current}catch{}}
+  if(pendingSeek.current!==null||Math.abs(a.currentTime-clock.current)>.25){
+   seekTo(clock.current,Number.isFinite(a.duration)&&a.duration>0?a.duration:duration)
+  }
   let result;try{result=n.play()}catch(err){setMode(err?.name==='NotAllowedError'?'blocked':'fallback');return}
   Promise.resolve(result).then(()=>{
    if(mounted.current&&token.current===serial)setMode('playing')
@@ -32,7 +44,12 @@ function TourStage({api,stop,index,pool,settings,setSettings,subtitles,setSubtit
   if(n){
    const a=n.audio
    a.volume=opts.current.volume;a.muted=opts.current.muted
-   const metadata=()=>{if(Number.isFinite(a.duration)&&a.duration>0)setDuration(a.duration)}
+   const metadata=()=>{
+    if(Number.isFinite(a.duration)&&a.duration>0){
+     setDuration(a.duration)
+     if(pendingSeek.current!==null)seekTo(pendingSeek.current,a.duration)
+    }
+   }
    const fail=()=>{++token.current;n.pause();setMode('fallback')}
    a.addEventListener('loadedmetadata',metadata);a.addEventListener('error',fail);metadata()
    if(a.error)fail()
@@ -65,11 +82,17 @@ function TourStage({api,stop,index,pool,settings,setSettings,subtitles,setSubtit
  useEffect(()=>{
   // The actual media clock drives both captions and the short camera dolly.
   if(paused||!visible||mode==='blocked'||mode==='loading')return
-  let raf,prev=performance.now(),alive=true,lastMediaProgress=prev
+  let raf,prev=performance.now(),alive=true,lastMediaProgress=prev,seenSeek=seekVersion.current
   const tick=now=>{
    if(!alive||finished.current)return
    const dt=Math.min(.25,(now-prev)/1000);prev=now
    const a=mode==='playing'?player.current?.audio:null
+   if(seenSeek!==seekVersion.current){seenSeek=seekVersion.current;lastMediaProgress=now}
+   // Do not read an old media position or advance to the next stop during a seek.
+   if(a&&(a.seeking||pendingSeek.current!==null)){
+    if(now-lastMediaProgress>20000){++token.current;player.current?.pause();setMode('fallback');return}
+    raf=requestAnimationFrame(tick);return
+   }
    const old=clock.current
    clock.current=audioClock(a,clock.current,dt,duration)
    if(a){if(clock.current>old+.001)lastMediaProgress=now;else if(now-lastMediaProgress>20000&&!a.ended){++token.current;player.current?.pause();setMode('fallback');return}}
@@ -101,7 +124,13 @@ function TourStage({api,stop,index,pool,settings,setSettings,subtitles,setSubtit
    {mode==='blocked'&&<div className="tour-status" role="status">Il browser richiede un tocco per avviare l’audio. <button onClick={()=>{setPaused(false);playVoice()}}>Avvia voce</button><button onClick={silence}>Continua senza voce</button></div>}
    {mode==='fallback'&&<small className="tour-status" role="status">Modalità testo: la visita continua senza audio.</small>}
    {mode==='text'&&<small className="tour-status">Intermezzo testuale.</small>}
-   <progress max={duration} value={elapsed} aria-label="Avanzamento della tappa"/>
+   <div className="tour-seek">
+    <input className="tour-timeline" type="range" min="0" max={duration} step="any"
+     value={Math.min(duration,elapsed)} onChange={e=>seekTo(+e.target.value)}
+     style={{'--seek-progress':(duration?Math.min(100,elapsed/duration*100):0)+'%'}}
+     aria-label="Posizione della narrazione" aria-valuetext={fmt(elapsed)+' di '+fmt(duration)}/>
+    <button className="tour-restart" onClick={()=>seekTo(0)} title="Ricomincia questa tappa dall’inizio" aria-label="Ricomincia questa tappa dall’inizio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7.3M3 4v7h7"/></svg>Ricomincia</button>
+   </div>
    <div className="tour-controls"><button disabled={index===0} onClick={back}>Indietro</button><button onClick={togglePause}>{paused?'Riprendi':'Pausa'}</button><button className="primary" onClick={next}>{index===tourStops.length-1?'Concludi':'Avanti'}</button></div>
   </section>
  </>
@@ -125,7 +154,7 @@ export function Tour({api,exit,markWork}){
  }
  if(finished)return <>
   <div className="tour-top"><span>VISITA GUIDATA · ELEVENLABS.IO</span><button onClick={exit}>Esci ×</button></div>
-  <section className="tour-panel" aria-label="Percorso concluso"><span className="eyebrow">PERCORSO CONCLUSO</span><h2>A riveder le stelle</h2><p className="tour-caption">Hai raggiunto la fine del percorso. Le tappe visitate sono conservate nel diario.</p><div className="tour-controls"><button onClick={()=>{setRun(r=>r+1);setFinished(false)}}>Riascolta</button><button className="primary" onClick={exit}>Esplora il museo</button></div></section>
+  <section className="tour-panel" aria-label="Percorso concluso"><span className="eyebrow">PERCORSO CONCLUSO</span><h2>A riveder le stelle</h2><p className="tour-caption">Hai raggiunto la fine del percorso. Le tappe visitate sono conservate nel diario.</p><div className="tour-controls"><button onClick={()=>{setIndex(0);setRun(r=>r+1);setFinished(false)}}>Riascolta</button><button className="primary" onClick={exit}>Esplora il museo</button></div></section>
  </>
  return <TourStage key={index+':'+run} api={api} stop={tourStops[index]} index={index} pool={pool.current} settings={settings} setSettings={setSettings} subtitles={subtitles} setSubtitles={setSubtitles} advance={advance} back={()=>setIndex(i=>Math.max(0,i-1))} exit={exit} markWork={markWork}/>
 }
